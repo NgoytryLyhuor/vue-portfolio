@@ -208,7 +208,6 @@ const { isKhmer } = useLanguage();
 const {
   canInstall,
   isInstalled,
-  isIos,
   showIosGuide,
   isBannerDismissed,
   installApp,

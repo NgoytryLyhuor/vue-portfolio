@@ -142,7 +142,7 @@ onMounted(async () => {
             updateMetaTags({
                 title: `${article.value.title} - Ngoytry Lyhuor`,
                 description: article.value.description || article.value.title,
-                image: article.value.cover_image || article.value.social_image || `${process.env.VUE_APP_SITE_URL || 'https://ngoytrylyhuor.vercel.app'}/seo-img.jpg`,
+                image: article.value.cover_image || article.value.social_image || `${process.env.VUE_APP_SITE_URL || 'https://ngoytry-lyhuor.vercel.app'}/seo-img.jpg`,
                 type: 'article',
                 robots: 'index, follow'
             })
@@ -156,9 +156,9 @@ onMounted(async () => {
             
             // Add breadcrumb structured data
             const breadcrumbData = getBreadcrumbData([
-                { name: 'Home', url: 'https://ngoytrylyhuor.vercel.app/' },
-                { name: 'Blog', url: 'https://ngoytrylyhuor.vercel.app/' },
-                { name: article.value.title, url: article.value.url || `https://ngoytrylyhuor.vercel.app/blog/${articleId}` }
+                { name: 'Home', url: 'https://ngoytry-lyhuor.vercel.app/' },
+                { name: 'Blog', url: 'https://ngoytry-lyhuor.vercel.app/' },
+                { name: article.value.title, url: article.value.url || `https://ngoytry-lyhuor.vercel.app/blog/${articleId}` }
             ])
             addStructuredData(breadcrumbData)
         }
