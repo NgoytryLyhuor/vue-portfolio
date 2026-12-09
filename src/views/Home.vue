@@ -1,13 +1,13 @@
 <template>
     <div class="min-h-screen bg-slate-50 dark:bg-slate-950 transition-colors duration-300">
         <!-- Main Content -->
-        <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-8 sm:space-y-12">
+        <main class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10 py-8 sm:py-12 space-y-12 sm:space-y-16">
             <!-- Hero HUD Section (Modern Tech with subtle rounded corners) -->
-            <section class="liquid-glass-card rounded-2xl p-4 sm:p-10 relative overflow-hidden shadow-sm">
+            <section class="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-10 relative overflow-hidden shadow-sm">
                 <!-- Top HUD Meta Bar -->
                 <div class="flex flex-wrap items-center justify-between gap-2 pb-4 sm:pb-6 border-b border-slate-200 dark:border-slate-800 text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     <div class="flex items-center gap-2">
-                        <span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
+                        <span class="w-2 h-2 bg-emerald-500 rounded-full" aria-hidden="true"></span>
                         <span class="font-bold text-slate-700 dark:text-slate-200">
                             {{ isKhmer ? 'ភ្នំពេញ កម្ពុជា' : 'PHNOM PENH, CAMBODIA' }}
                         </span>
@@ -43,7 +43,7 @@
                         </router-link>
                         <router-link to="/vehicle-tax"
                             class="px-4 sm:px-5 py-2.5 text-center bg-blue-50 dark:bg-blue-950/30 text-blue-700 dark:text-blue-300 text-xs font-mono font-bold uppercase tracking-wider border border-blue-300 dark:border-blue-800 hover:bg-blue-100 dark:hover:bg-blue-900/40 rounded-lg transition-all">
-                            {{ isKhmer ? '🧮 ម៉ាស៊ីនគណនាពន្ធឡាន' : '🧮 Cambodia Vehicle Tax' }}
+                            {{ isKhmer ? '🧮 គណនាពន្ធយានយន្ត & ឆៀក' : '🧮 Cambodia Vehicle Tax' }}
                         </router-link>
                     </div>
                 </div>
@@ -55,8 +55,8 @@
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
                         <router-link to="/vehicle-tax"
-                            class="p-4 liquid-glass-card rounded-xl hover:border-blue-500 dark:hover:border-blue-500 transition-all group block">
-                            <div class="text-xl mb-1 group-hover:scale-105 transition-transform">🚗</div>
+                            class="p-5 border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 rounded-xl hover:border-blue-500 dark:hover:border-blue-500 transition-colors group block">
+                            <div class="text-xl mb-2" aria-hidden="true">🚗</div>
                             <div class="font-bold text-xs text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400">
                                 {{ isKhmer ? 'ពន្ធផ្លូវ & ឆៀកឡាន' : 'Vehicle Tax & Inspection' }}
                             </div>
@@ -66,7 +66,7 @@
                         </router-link>
 
                         <router-link to="/fuel-prices"
-                            class="p-4 liquid-glass-card rounded-xl hover:border-orange-500 dark:hover:border-orange-500 transition-all group block">
+                            class="p-4 border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 rounded-xl hover:border-orange-500 dark:hover:border-orange-500 transition-all group block">
                             <div class="text-xl mb-1 group-hover:scale-105 transition-transform">⛽</div>
                             <div class="font-bold text-xs text-slate-900 dark:text-white group-hover:text-orange-600 dark:group-hover:text-orange-400">
                                 {{ isKhmer ? 'តាមដានតម្លៃប្រេងសាំង' : 'Official Fuel Prices' }}
@@ -77,7 +77,7 @@
                         </router-link>
 
                         <router-link to="/traffic-fines"
-                            class="p-4 liquid-glass-card rounded-xl hover:border-rose-500 dark:hover:border-rose-500 transition-all group block">
+                            class="p-4 border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 rounded-xl hover:border-rose-500 dark:hover:border-rose-500 transition-all group block">
                             <div class="text-xl mb-1 group-hover:scale-105 transition-transform">⚖️</div>
                             <div class="font-bold text-xs text-slate-900 dark:text-white group-hover:text-rose-600 dark:group-hover:text-rose-400">
                                 {{ isKhmer ? 'ផាកពិន័យចរាចរណ៍ផ្លូវគោក' : 'Traffic Fines & Penalties' }}
@@ -88,7 +88,7 @@
                         </router-link>
 
                         <router-link to="/public-services"
-                            class="p-4 liquid-glass-card rounded-xl hover:border-teal-500 dark:hover:border-teal-500 transition-all group block">
+                            class="p-4 border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 rounded-xl hover:border-teal-500 dark:hover:border-teal-500 transition-all group block">
                             <div class="text-xl mb-1 group-hover:scale-105 transition-transform">🪪</div>
                             <div class="font-bold text-xs text-slate-900 dark:text-white group-hover:text-teal-600 dark:group-hover:text-teal-400">
                                 {{ isKhmer ? 'សេវាសាធារណៈ & Passport' : 'Public Services & Passport' }}
@@ -99,18 +99,18 @@
                         </router-link>
 
                         <router-link to="/khmer-calendar"
-                            class="p-4 liquid-glass-card rounded-xl hover:border-emerald-500 dark:hover:border-emerald-500 transition-all group block">
+                            class="p-4 border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 rounded-xl hover:border-emerald-500 dark:hover:border-emerald-500 transition-all group block">
                             <div class="text-xl mb-1 group-hover:scale-105 transition-transform">📅</div>
                             <div class="font-bold text-xs text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400">
                                 {{ isKhmer ? 'ប្រតិទិនចន្ទគតិខ្មែរ' : 'Khmer Lunar Calendar' }}
                             </div>
                             <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
-                                {{ isKhmer ? 'ឆែកមើលថ្ងៃសីល បុណ្យជាតិ និងរាសីចក្រ' : 'Traditional Buddhist Holy Days & Moon Phases' }}
+                                {{ isKhmer ? 'ពិនិត្យមើលថ្ងៃសីល ថ្ងៃបុណ្យជាតិ និងរាសីចក្រ' : 'Traditional Buddhist Holy Days & Moon Phases' }}
                             </p>
                         </router-link>
 
                         <router-link to="/weather-app"
-                            class="p-4 liquid-glass-card rounded-xl hover:border-sky-500 dark:hover:border-sky-500 transition-all group block">
+                            class="p-4 border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 rounded-xl hover:border-sky-500 dark:hover:border-sky-500 transition-all group block">
                             <div class="text-xl mb-1 group-hover:scale-105 transition-transform">⛅</div>
                             <div class="font-bold text-xs text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400">
                                 {{ isKhmer ? 'ធាតុអាកាស & គុណភាពខ្យល់' : 'Weather & Air Quality' }}
@@ -121,13 +121,90 @@
                         </router-link>
 
                         <router-link to="/currency-converter"
-                            class="p-4 liquid-glass-card rounded-xl hover:border-amber-500 dark:hover:border-amber-500 transition-all group block">
+                            class="p-4 border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 rounded-xl hover:border-amber-500 dark:hover:border-amber-500 transition-all group block">
                             <div class="text-xl mb-1 group-hover:scale-105 transition-transform">💱</div>
                             <div class="font-bold text-xs text-slate-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400">
                                 {{ isKhmer ? 'កម្មវិធីប្តូរប្រាក់រហ័ស' : 'Currency Converter' }}
                             </div>
                             <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
                                 {{ isKhmer ? 'អត្រាប្តូរប្រាក់ផ្លូវការធនាគារជាតិ NBC' : 'Live NBC bank exchange rates KHR/USD/THB' }}
+                            </p>
+                        </router-link>
+                        <router-link to="/crypto-tracker"
+                            class="p-4 border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 rounded-xl hover:border-indigo-500 dark:hover:border-indigo-500 transition-all group block">
+                            <div class="text-xl mb-1 group-hover:scale-105 transition-transform">📈</div>
+                            <div class="font-bold text-xs text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400">
+                                {{ isKhmer ? 'តាមដានតម្លៃគ្រីបតូ (Crypto Tracker)' : 'Crypto Price Tracker' }}
+                            </div>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
+                                {{ isKhmer ? 'តម្លៃផ្ទាល់ BTC, ETH & 250+ កាក់ ជាមួយតារាងវិភាគ' : 'Real-time prices, interactive charts & market cap for 250+ coins' }}
+                            </p>
+                        </router-link>
+
+                        <router-link to="/salary-tax-calculator"
+                            class="p-4 border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 rounded-xl hover:border-emerald-500 dark:hover:border-emerald-500 transition-all group block">
+                            <div class="text-xl mb-1 group-hover:scale-105 transition-transform">💼</div>
+                            <div class="font-bold text-xs text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400">
+                                {{ isKhmer ? 'គណនាពន្ធលើប្រាក់ខែ (GDT)' : 'Salary Tax & NSSF Calculator' }}
+                            </div>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
+                                {{ isKhmer ? 'កម្រិតពន្ធតាមថ្នាក់ បេឡាជាតិ ប.ស.ស និងបន្ទុកគ្រួសារ' : 'GDT progressive tax rates, NSSF pension & family allowances' }}
+                            </p>
+                        </router-link>
+
+                        <router-link to="/bank-loan-calculator"
+                            class="p-4 border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 rounded-xl hover:border-blue-500 dark:hover:border-blue-500 transition-all group block">
+                            <div class="text-xl mb-1 group-hover:scale-105 transition-transform">🏦</div>
+                            <div class="font-bold text-xs text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400">
+                                {{ isKhmer ? 'គណនាកម្ចីផ្ទះបុរី & រំលស់ឡាន' : 'Bank Loan & Mortgage' }}
+                            </div>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
+                                {{ isKhmer ? 'ប្រៀបធៀបការប្រាក់ថយ vs ការប្រាក់ស្មើ & តារាងបង់រំលស់' : 'Declining vs flat rates with full amortization schedule' }}
+                            </p>
+                        </router-link>
+
+                        <router-link to="/postal-codes"
+                            class="p-4 border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 rounded-xl hover:border-purple-500 dark:hover:border-purple-500 transition-all group block">
+                            <div class="text-xl mb-1 group-hover:scale-105 transition-transform">📮</div>
+                            <div class="font-bold text-xs text-slate-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400">
+                                {{ isKhmer ? 'កូដប្រៃសណីយ៍ ២៥ ខេត្ត & សង្គ្រោះបន្ទាន់' : '25 Provinces Postal & Emergency' }}
+                            </div>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
+                                {{ isKhmer ? 'លេខកូដទិញទំនិញក្រៅប្រទេស & លេខ ១១៧, ១១៨, ១១៩' : 'Zip codes for international delivery & 24/7 hotlines' }}
+                            </p>
+                        </router-link>
+
+
+                        <router-link to="/cambodia-hospitals"
+                            class="p-4 border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 rounded-xl hover:border-rose-500 dark:hover:border-rose-500 transition-all group block">
+                            <div class="text-xl mb-1 group-hover:scale-105 transition-transform">🏥</div>
+                            <div class="font-bold text-xs text-slate-900 dark:text-white group-hover:text-rose-600 dark:group-hover:text-rose-400">
+                                {{ isKhmer ? 'មន្ទីរពេទ្យសង្គ្រោះបន្ទាន់ ២៥ ខេត្ត-ក្រុង' : 'Cambodia Hospitals & 119 Ambulance' }}
+                            </div>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
+                                {{ isKhmer ? 'ស្វែងរកមន្ទីរពេទ្យពេលមានគ្រោះថ្នាក់ ឡានពេទ្យ ១១៩ & ប.ស.ស' : '24/7 ER directory, road accident response & SAMU 119' }}
+                            </p>
+                        </router-link>
+
+                        <router-link to="/transit-guide"
+                            class="p-4 border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 rounded-xl hover:border-blue-500 dark:hover:border-blue-500 transition-all group block">
+                            <div class="text-xl mb-1 group-hover:scale-105 transition-transform">🚆</div>
+                            <div class="font-bold text-xs text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400">
+                                {{ isKhmer ? 'រថភ្លើង ឡានក្រុង & ទូកកោះ' : 'Inter-Province Transit & Rail' }}
+                            </div>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
+                                {{ isKhmer ? 'កាលវិភាគរថភ្លើង សំបុត្រឡានក្រុង ២៥ ខេត្ត & ទូកកោះរ៉ុង' : 'Royal Railway timetables, express bus fares & island ferries' }}
+                            </p>
+                        </router-link>
+
+                        <router-link to="/ev-charging"
+                            class="p-4 border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 rounded-xl hover:border-emerald-500 dark:hover:border-emerald-500 transition-all group block">
+                            <div class="text-xl mb-1 group-hover:scale-105 transition-transform">⚡</div>
+                            <div class="font-bold text-xs text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400">
+                                {{ isKhmer ? 'ស្ថានីយ៍សាកឡាន EV & សន្សំប្រាក់' : 'EV Charging & Savings' }}
+                            </div>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
+                                {{ isKhmer ? 'ទីតាំងសាកល្បឿនលឿន DC 120kW & គណនាថ្លៃសន្សំ' : 'Fast DC chargers nationwide & fuel savings calculator' }}
                             </p>
                         </router-link>
                     </div>
@@ -206,7 +283,7 @@
                     <div v-else class="space-y-8">
                         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                             <article v-for="article in paginatedArticles" :key="article.id"
-                                class="liquid-glass-card hover:border-blue-500 dark:hover:border-blue-400 rounded-2xl flex flex-col justify-between group p-5">
+                                class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 dark:hover:border-blue-400 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-200 flex flex-col justify-between group p-5">
                                 <div class="space-y-3">
                                     <!-- Author & Date Header -->
                                     <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 pb-3 border-b border-slate-100 dark:border-slate-800">

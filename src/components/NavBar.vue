@@ -1,6 +1,6 @@
 <template>
     <nav
-        class="fixed w-full liquid-glass text-slate-800 dark:text-slate-100 py-2.5 sm:py-3 px-3 sm:px-6 lg:px-40 z-50 transition-colors duration-300">
+        class="fixed w-full bg-white/95 dark:bg-slate-900/95 text-slate-800 dark:text-slate-100 py-2.5 sm:py-3 px-3 sm:px-6 lg:px-40 shadow-sm border-b border-slate-200 dark:border-slate-800 backdrop-blur-md z-50 transition-colors duration-300">
         <div class="container mx-auto flex justify-between items-center">
             <!-- Brand / Logo -->
             <div class="flex items-center min-w-0">
@@ -61,7 +61,7 @@
                             leave-to-class="opacity-0 -translate-y-2 scale-95 blur-[2px]"
                         >
                             <div v-if="isFeaturesMenuOpen"
-                                class="absolute left-0 w-72 rounded-2xl liquid-glass mt-2 shadow-2xl z-50 p-1.5 space-y-0.5">
+                                class="absolute left-0 w-72 rounded-xl dark:bg-slate-900 mt-2 shadow-2xl z-50 border border-slate-300 dark:border-slate-700 bg-white backdrop-blur-xl p-1.5 space-y-0.5 max-h-[75vh] overflow-y-auto">
                                 <router-link v-for="feature in featureLinks" :key="feature.path" :to="feature.path"
                                     class="flex items-center px-3.5 py-2.5 text-xs rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 w-full text-left transition-all duration-150 cursor-pointer"
                                     :class="{ 'bg-slate-100 dark:bg-slate-800 font-bold text-blue-600 dark:text-blue-400': $route.path === feature.path }"
@@ -123,7 +123,7 @@
                         leave-to-class="opacity-0 -translate-y-2 scale-95 blur-[2px]"
                     >
                         <div v-if="isThemeMenuOpen"
-                            class="absolute right-0 w-40 rounded-2xl liquid-glass mt-2 shadow-2xl z-50 p-1.5 space-y-0.5">
+                            class="absolute right-0 w-36 rounded-xl dark:bg-slate-900 mt-2 shadow-2xl z-50 border border-slate-300 dark:border-slate-700 bg-white backdrop-blur-xl p-1.5 space-y-0.5">
                             <button @click="setTheme('light')"
                                 class="flex items-center px-3 py-2 text-xs rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 w-full text-left transition-all"
                                 :class="{ 'bg-slate-100 dark:bg-slate-800 font-bold text-blue-600 dark:text-blue-400': currentTheme === 'light' }">
@@ -181,7 +181,7 @@
             leave-to-class="opacity-0 -translate-y-3 scale-[0.98] blur-[2px]"
         >
             <div v-if="isMobileMenuOpen"
-                class="md:hidden absolute left-0 right-0 top-full w-full liquid-glass shadow-2xl z-50 max-h-[calc(100vh-3.5rem)] overflow-y-auto rounded-b-2xl border-t-0">
+                class="md:hidden absolute left-0 right-0 top-full w-full bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-2xl z-50 max-h-[calc(100vh-3.5rem)] overflow-y-auto">
                 <div class="px-4 py-3 space-y-2">
                     <!-- Top Update Alert in Mobile Menu -->
                     <div v-if="updateAvailable" class="pb-1">
@@ -277,7 +277,7 @@
 
                     <!-- Theme Switcher Row -->
                     <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between px-3 py-2">
-                        <span class="text-xs font-mono uppercase text-slate-500 dark:text-slate-400">{{ isKhmer ? 'ស្បែករចនា' : 'Theme' }}</span>
+                        <span class="text-xs font-mono uppercase text-slate-500 dark:text-slate-400">{{ isKhmer ? 'រចនាប័ទ្ម' : 'Theme' }}</span>
                         <div class="flex items-center bg-slate-100 dark:bg-slate-800 p-0.5 border border-slate-300 dark:border-slate-700 rounded-lg space-x-1">
                             <button @click="setTheme('light')"
                                 class="px-2.5 py-1 rounded-md text-xs font-medium flex items-center space-x-1 transition-all"
@@ -334,7 +334,13 @@ import {
     FireIcon,
     ShieldExclamationIcon,
     IdentificationIcon,
-    ArrowDownTrayIcon
+    ArrowDownTrayIcon,
+    CalculatorIcon,
+    BanknotesIcon,
+    MapPinIcon,
+    HeartIcon,
+    TicketIcon,
+    Battery100Icon
 } from '@heroicons/vue/24/outline';
 
 const route = useRoute();
@@ -433,7 +439,49 @@ const featureLinks = computed(() => [
         badgeText: 'text-teal-500 dark:text-teal-400'
     },
     {
-        path: '/crypto-tracker-password',
+        path: '/salary-tax-calculator',
+        label: isKhmer.value ? 'គណនាពន្ធលើប្រាក់បៀវត្ស' : 'Salary Tax & NSSF (GDT)',
+        icon: CalculatorIcon,
+        badgeBg: 'bg-emerald-500/10 dark:bg-emerald-500/20',
+        badgeText: 'text-emerald-500 dark:text-emerald-400'
+    },
+    {
+        path: '/bank-loan-calculator',
+        label: isKhmer.value ? 'គណនាកម្ចីផ្ទះ & រំលស់ឡាន' : 'Bank Loan & Mortgage',
+        icon: BanknotesIcon,
+        badgeBg: 'bg-blue-500/10 dark:bg-blue-500/20',
+        badgeText: 'text-blue-500 dark:text-blue-400'
+    },
+    {
+        path: '/postal-codes',
+        label: isKhmer.value ? 'កូដប្រៃសណីយ៍ & សង្គ្រោះបន្ទាន់' : 'Postal Codes & Emergency',
+        icon: MapPinIcon,
+        badgeBg: 'bg-purple-500/10 dark:bg-purple-500/20',
+        badgeText: 'text-purple-500 dark:text-purple-400'
+    },
+    {
+        path: '/cambodia-hospitals',
+        label: isKhmer.value ? 'មន្ទីរពេទ្យ & សង្គ្រោះបន្ទាន់' : 'Hospitals & Emergency',
+        icon: HeartIcon,
+        badgeBg: 'bg-rose-500/10 dark:bg-rose-500/20',
+        badgeText: 'text-rose-500 dark:text-rose-400'
+    },
+    {
+        path: '/transit-guide',
+        label: isKhmer.value ? 'រថភ្លើង ឡានក្រុង & ទូកកោះ' : 'Transit, Train & Ferries',
+        icon: TicketIcon,
+        badgeBg: 'bg-blue-500/10 dark:bg-blue-500/20',
+        badgeText: 'text-blue-500 dark:text-blue-400'
+    },
+    {
+        path: '/ev-charging',
+        label: isKhmer.value ? 'ស្ថានីយ៍សាកឡាន EV' : 'EV Charging & Savings',
+        icon: Battery100Icon,
+        badgeBg: 'bg-emerald-500/10 dark:bg-emerald-500/20',
+        badgeText: 'text-emerald-500 dark:text-emerald-400'
+    },
+    {
+        path: '/crypto-tracker',
         label: isKhmer.value ? 'តាមដានគ្រីបតូ' : 'Crypto Tracker',
         icon: ChartBarIcon,
         badgeBg: 'bg-indigo-500/10 dark:bg-indigo-500/20',

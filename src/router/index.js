@@ -16,11 +16,16 @@ const VehicleTaxGuide = () => import('@/views/projects/VehicleTaxGuide.vue')
 const FuelPriceTracker = () => import('@/views/projects/FuelPriceTracker.vue')
 const TrafficFines = () => import('@/views/projects/TrafficFines.vue')
 const PublicServices = () => import('@/views/projects/PublicServices.vue')
-const CryptoPassword = () => import('@/views/projects/CryptoPassword.vue')
 const CryptoPriceTracker = () => import('@/views/projects/CryptoPriceTracker.vue')
 const GarageAccess = () => import('@/views/projects/GarageAccess.vue')
 const PrivateGarage = () => import('@/views/projects/PrivateGarage.vue')
 const PriusMaintenance = () => import('@/views/projects/PriusMaintenance.vue')
+const SalaryTaxCalculator = () => import('@/views/projects/SalaryTaxCalculator.vue')
+const BankLoanCalculator = () => import('@/views/projects/BankLoanCalculator.vue')
+const PostalCodesDirectory = () => import('@/views/projects/PostalCodesDirectory.vue')
+const CambodiaHospitals = () => import('@/views/projects/CambodiaHospitals.vue')
+const InterProvinceTransit = () => import('@/views/projects/InterProvinceTransit.vue')
+const EvChargingDirectory = () => import('@/views/projects/EvChargingDirectory.vue')
 const SpaceEvents = () => import('@/views/space/SpaceEvents.vue')
 const SpaceEventDetail = () => import('@/views/space/SpaceEventDetail.vue')
 const Login = () => import('@/views/auth/LoginView.vue')
@@ -181,15 +186,114 @@ const routes = [
         redirect: '/public-services'
     },
     {
-        path: '/crypto-tracker-password',
-        name: 'crypto-tracker-password',
-        component: CryptoPassword,
+        path: '/salary-tax-calculator',
+        name: 'salary-tax-calculator',
+        component: SalaryTaxCalculator,
         meta: {
-            showNavBar: false,
-            title: 'Crypto Tracker - Password Protected',
-            description: 'Password protected access to cryptocurrency price tracker',
-            robots: 'noindex, nofollow'
+            showNavBar: true,
+            title: 'Cambodia Salary Tax & NSSF Calculator (GDT Rates)',
+            description: 'Calculate monthly Cambodia Salary Tax (TOS) according to General Department of Taxation (GDT) progressive brackets, NSSF employee pension deductions, and dependent relief allowances.',
+            robots: 'index, follow'
         }
+    },
+    {
+        path: '/salary-calculator',
+        redirect: '/salary-tax-calculator'
+    },
+    {
+        path: '/bank-loan-calculator',
+        name: 'bank-loan-calculator',
+        component: BankLoanCalculator,
+        meta: {
+            showNavBar: true,
+            title: 'Cambodia Bank Loan & Housing Mortgage Calculator',
+            description: 'Calculate monthly bank installments, compare declining balance (ការប្រាក់ថយ) vs flat rate (ការប្រាក់ស្មើ), and generate full amortization tables for borey homes and car financing.',
+            robots: 'index, follow'
+        }
+    },
+    {
+        path: '/loan-calculator',
+        redirect: '/bank-loan-calculator'
+    },
+    {
+        path: '/postal-codes',
+        name: 'postal-codes',
+        component: PostalCodesDirectory,
+        meta: {
+            showNavBar: true,
+            title: 'Cambodia 25 Provinces Postal Codes & Emergency Hotlines',
+            description: 'Directory of official Cambodia 5-digit postal codes across 25 provinces and districts for international delivery, plus nationwide emergency hotlines (117, 118, 119).',
+            robots: 'index, follow'
+        }
+    },
+    {
+        path: '/emergency-directory',
+        redirect: '/postal-codes'
+    },
+    {
+        path: '/cambodia-hospitals',
+        name: 'cambodia-hospitals',
+        component: CambodiaHospitals,
+        meta: {
+            showNavBar: true,
+            title: 'Cambodia 25 Provinces Emergency Hospitals & Ambulance Directory',
+            description: '24/7 nationwide emergency referral hospitals, ambulance hotlines (SAMU 119), pediatric trauma centers, and blood bank directory across all 25 provinces in Cambodia.',
+            robots: 'index, follow'
+        }
+    },
+    {
+        path: '/hospitals',
+        redirect: '/cambodia-hospitals'
+    },
+    {
+        path: '/emergency-hospitals',
+        redirect: '/cambodia-hospitals'
+    },
+    {
+        path: '/transit-guide',
+        name: 'transit-guide',
+        component: InterProvinceTransit,
+        meta: {
+            showNavBar: true,
+            title: 'Cambodia Inter-Province Transit, Railway & Island Ferry Guide',
+            description: 'Royal Railway train schedules, inter-province express bus and VIP van fares across all 25 provinces, and high-speed island ferries to Koh Rong.',
+            robots: 'index, follow'
+        }
+    },
+    {
+        path: '/inter-province-transit',
+        redirect: '/transit-guide'
+    },
+    {
+        path: '/bus-train-schedule',
+        redirect: '/transit-guide'
+    },
+    {
+        path: '/ev-charging',
+        name: 'ev-charging',
+        component: EvChargingDirectory,
+        meta: {
+            showNavBar: true,
+            title: 'Cambodia EV Charging Stations & Fuel Savings Calculator',
+            description: 'Find public DC fast and AC EV charging stations across Cambodia (EDC, TotalEnergies, Caltex, PTT, Expressway) and calculate exact monthly/annual financial savings.',
+            robots: 'index, follow'
+        }
+    },
+    {
+        path: '/cambodia-ev',
+        redirect: '/ev-charging'
+    },
+    {
+        path: '/holiday-access',
+        redirect: '/projects'
+    },
+    {
+        path: '/holiday-planner',
+        redirect: '/projects'
+    },
+    {
+        path: '/crypto-tracker-password',
+        redirect: '/crypto-tracker'
     },
     {
         path: '/crypto-tracker',
@@ -199,8 +303,7 @@ const routes = [
             showNavBar: true,
             title: 'Crypto Price Tracker - Real-time Cryptocurrency Prices',
             description: 'Real-time cryptocurrency prices, market data, and tracking for Bitcoin, Ethereum, and 250+ cryptocurrencies.',
-            robots: 'noindex, nofollow',
-            requiresCryptoAuth: true
+            robots: 'index, follow'
         }
     },
     {
@@ -316,15 +419,12 @@ const validateToken = async () => {
     }
 }
 
-// Function to check crypto tracker authentication
-const checkCryptoAuth = () => {
-    return sessionStorage.getItem('crypto_tracker_auth') === 'true'
-}
 
 // Function to check garage/private tools authentication
 const checkGarageAuth = () => {
     return sessionStorage.getItem('garage_auth') === 'true'
 }
+
 
 // Navigation guard for authentication and title updates
 router.beforeEach(async (to, from, next) => {
@@ -335,16 +435,6 @@ router.beforeEach(async (to, from, next) => {
     if (to.meta.requiresGarageAuth) {
         const isGarageAuthenticated = checkGarageAuth()
         if (!isGarageAuthenticated) {
-            next({ name: 'garage-access', query: { redirect: to.fullPath } })
-            return
-        }
-    }
-
-    // Check crypto tracker authentication
-    if (to.meta.requiresCryptoAuth) {
-        const isCryptoAuthenticated = checkCryptoAuth() || checkGarageAuth()
-        if (!isCryptoAuthenticated) {
-            // Not authenticated, redirect to garage access page (unlocks crypto + garage)
             next({ name: 'garage-access', query: { redirect: to.fullPath } })
             return
         }
