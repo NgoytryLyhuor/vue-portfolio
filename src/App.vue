@@ -64,54 +64,23 @@ html {
   -webkit-tap-highlight-color: transparent !important;
 }
 
-/* Subtle micro-radius (~4px) for crisp modern architectural finish */
-.rounded-3xl, .rounded-2xl, .rounded-xl, .rounded-lg, .rounded-md, .rounded {
-  border-radius: 4px !important;
-}
-
-button:not(.rounded-full),
-input, select, textarea {
-  border-radius: 4px;
-}
-
-/* 2. Tactile Button & Link Physical Touch Response (OriginOS Click Feedback) */
-button, 
+/* Quiet interaction defaults: feedback is visible without bounce or glow */
+button,
 a,
 [role="button"],
-input[type="button"],
-input[type="submit"] {
-  will-change: transform;
-  transition: transform 0.32s cubic-bezier(0.34, 1.35, 0.64, 1),
-              box-shadow 0.28s cubic-bezier(0.2, 0.9, 0.1, 1),
-              background-color 0.22s cubic-bezier(0.25, 1, 0.5, 1),
-              border-color 0.22s cubic-bezier(0.25, 1, 0.5, 1),
-              color 0.22s cubic-bezier(0.25, 1, 0.5, 1),
-              filter 0.22s ease;
+input,
+select,
+textarea {
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, opacity 160ms ease;
 }
 
-/* Elastic tactile touch & click compression like ColorOS / OriginOS */
 button:active:not(:disabled),
 a:active,
 [role="button"]:active:not([aria-disabled="true"]) {
-  transform: scale(0.965) translateY(0.5px) !important;
-  filter: brightness(0.96);
-  transition: transform 0.12s cubic-bezier(0.2, 0.9, 0.2, 1), filter 0.12s ease !important;
+  opacity: 0.78;
 }
 
-/* Dark mode active press subtle glow */
-.dark button:active:not(:disabled),
-.dark a:active,
-.dark [role="button"]:active {
-  filter: brightness(1.08);
-}
-
-/* 3. ColorOS Aquamorphic Fluid Cards & Tactile Hover Physics */
-.group:hover,
-[class*="hover:border-"]:hover {
-  transition: transform 0.32s cubic-bezier(0.34, 1.35, 0.64, 1),
-              box-shadow 0.32s cubic-bezier(0.2, 0.9, 0.1, 1),
-              border-color 0.25s ease;
-}
+/* Keep hover states local to the component that owns them */
 
 /* 4. OriginOS Minimalist Pill Scrollbars */
 ::-webkit-scrollbar {

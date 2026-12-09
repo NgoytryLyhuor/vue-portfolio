@@ -1,13 +1,13 @@
 <template>
     <div class="min-h-screen bg-slate-50 dark:bg-slate-950 transition-colors duration-300">
         <!-- Main Content -->
-        <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-8 sm:space-y-12">
+        <main class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10 py-8 sm:py-12 space-y-12 sm:space-y-16">
             <!-- Hero HUD Section (Modern Tech with subtle rounded corners) -->
             <section class="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-10 relative overflow-hidden shadow-sm">
                 <!-- Top HUD Meta Bar -->
                 <div class="flex flex-wrap items-center justify-between gap-2 pb-4 sm:pb-6 border-b border-slate-200 dark:border-slate-800 text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     <div class="flex items-center gap-2">
-                        <span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
+                        <span class="w-2 h-2 bg-emerald-500 rounded-full" aria-hidden="true"></span>
                         <span class="font-bold text-slate-700 dark:text-slate-200">
                             {{ isKhmer ? 'ភ្នំពេញ កម្ពុជា' : 'PHNOM PENH, CAMBODIA' }}
                         </span>
@@ -55,8 +55,8 @@
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
                         <router-link to="/vehicle-tax"
-                            class="p-4 border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 rounded-xl hover:border-blue-500 dark:hover:border-blue-500 transition-all group block">
-                            <div class="text-xl mb-1 group-hover:scale-105 transition-transform">🚗</div>
+                            class="p-5 border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 rounded-xl hover:border-blue-500 dark:hover:border-blue-500 transition-colors group block">
+                            <div class="text-xl mb-2" aria-hidden="true">🚗</div>
                             <div class="font-bold text-xs text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400">
                                 {{ isKhmer ? 'ពន្ធផ្លូវ & ឆៀកឡាន' : 'Vehicle Tax & Inspection' }}
                             </div>
