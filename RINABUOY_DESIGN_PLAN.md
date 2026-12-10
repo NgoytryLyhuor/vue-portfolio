@@ -16,7 +16,7 @@ Use the reference’s information hierarchy and visual restraint, not its identi
 
 Keep the existing brand and route behavior. Present the primary destinations as **Blog**, **Projects**, and **About**. The home route remains `/`; only its visible label changes from Home to Blog. Group the existing utility and feature destinations under **Tools** so all routes remain accessible without crowding the main navigation.
 
-Retain the existing language toggle, theme menu, install/update actions, active-route indication, and keyboard-accessible controls. Add understated GitHub and LinkedIn icon links on desktop. Keep install/update actions in the mobile drawer and app footer rather than the main desktop row. The navigation should sit in normal document flow as a sticky bar, with a thin divider and no heavy shadow. On narrow screens, show the primary pages first and put the counted Tools directory inside a collapsed, scrollable section.
+Retain the existing language toggle, theme menu, install action, conditional update action, active-route indication without an underline, and keyboard-accessible controls. Add understated GitHub and LinkedIn icon links on desktop. Keep install/update actions in the mobile drawer and app footer rather than the main desktop row. Omit Check Updates and Clear Cache from the footer. The navigation should sit in normal document flow as a sticky bar, with a thin divider and no heavy shadow. On narrow screens, show the primary pages first and put the counted Tools directory inside a collapsed, scrollable section.
 
 ### Blog home
 
@@ -46,7 +46,7 @@ Do not remove or rename any utility route. Keep the existing calculators, direct
 
 Use a neutral paper-like background in light mode and a near-black background in dark mode. Use near-black or near-white for primary text, medium gray for post titles and descriptions, lighter gray for dates and labels, and fine neutral rules between archive rows. Reserve blue for focus and functional states rather than large decorative surfaces.
 
-Use a readable sans-serif, regular body text, compact but not cramped navigation, and restrained heading weights. Avoid all-caps display text, gradients, heavy shadows, neon accents, large rounded cards, and dense ornamental UI on the portfolio pages.
+Use a readable sans-serif, regular body text, compact but not cramped navigation, and restrained heading weights. Avoid all-caps display text, gradients, heavy shadows, neon accents, large rounded cards, and dense ornamental UI on the portfolio pages. Use a consistent 5px radius for interface corners while preserving intentional round indicators and the starfield canvas.
 
 Keep the main archive column around 48rem wide on desktop, with flexible side gutters. Project and About pages may use a wider content measure where their content needs it. On phones, use the available width with consistent side padding; stack the archive toolbar and search field; keep titles and dates legible without horizontal scrolling.
 

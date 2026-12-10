@@ -367,25 +367,6 @@
                         <span>🚀</span>
                         <span>{{ isKhmer ? 'Update ឥឡូវនេះ' : 'Update Now' }}</span>
                     </button>
-                    <button
-                        v-else
-                        @click="checkForUpdate"
-                        :disabled="isCheckingUpdate"
-                        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-blue-500 dark:hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 bg-white dark:bg-slate-900 transition-colors text-slate-700 dark:text-slate-300 cursor-pointer disabled:opacity-60 shadow-sm"
-                        :title="isKhmer ? 'ពិនិត្យកំណែអាប់ដេតថ្មីនៃ App' : 'Check for new app updates'">
-                        <svg :class="{ 'animate-spin': isCheckingUpdate }" class="w-3.5 h-3.5 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                        </svg>
-                        <span>
-                            {{ isCheckingUpdate
-                                ? (isKhmer ? 'កំពុងពិនិត្យ...' : 'Checking...')
-                                : (updateStatus === 'up_to_date'
-                                    ? (isKhmer ? '✓ កំណែចុងក្រោយ' : '✓ Up to Date')
-                                    : (isKhmer ? 'ពិនិត្យ Update' : 'Check Updates'))
-                            }}
-                        </span>
-                    </button>
-
                     <!-- 2. Install App Button -->
                     <button 
                         v-if="!isInstalled"
@@ -400,21 +381,7 @@
                         <span>{{ isKhmer ? 'បានដំឡើង' : 'Installed' }}</span>
                     </span>
 
-                    <!-- 3. Clear Cache Button -->
-                    <button 
-                        @click="clearCacheAndRefresh" 
-                        :disabled="isClearingCache"
-                        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-blue-500 dark:hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 bg-white dark:bg-slate-900 transition-colors text-slate-700 dark:text-slate-300 cursor-pointer disabled:opacity-60 shadow-sm"
-                        :title="isKhmer ? 'ជម្រះទិន្នន័យចាស់ (Cache) និងទាញយកទិន្នន័យថ្មីចុងក្រោយ' : 'Purge browser cache and reload latest deployment'">
-                        <span>🧹</span>
-                        <span>
-                            {{ isClearingCache 
-                                ? (isKhmer ? 'កំពុងជម្រះ...' : 'Clearing...') 
-                                : (isKhmer ? 'ជម្រះ Cache' : 'Clear Cache') }}
-                        </span>
-                    </button>
-
-                    <!-- 4. Scroll to Top Button -->
+                    <!-- 3. Scroll to Top Button -->
                     <button
                         @click="scrollToTop"
                         class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-slate-500 dark:hover:border-slate-400 bg-white dark:bg-slate-900 transition-colors text-slate-600 dark:text-slate-400 cursor-pointer shadow-sm"
@@ -430,7 +397,7 @@
 
 <script setup>
 // Modern Minimalist Responsive Footer
-import { ref, computed } from 'vue';
+import { computed } from 'vue';
 import { useLanguage } from '@/composables/useLanguage';
 import { usePwaInstall } from '@/composables/usePwaInstall';
 import { useAppUpdate } from '@/composables/useAppUpdate';
@@ -439,48 +406,11 @@ const { isKhmer } = useLanguage();
 const { isInstalled, installApp } = usePwaInstall();
 const {
     updateAvailable,
-    isCheckingUpdate,
-    updateStatus,
     currentVersion,
-    checkForUpdate,
     applyUpdate
 } = useAppUpdate();
 
 const currentYear = computed(() => new Date().getFullYear());
-const isClearingCache = ref(false);
-
-const clearCacheAndRefresh = async () => {
-    if (isClearingCache.value) return;
-    isClearingCache.value = true;
-    try {
-        // 1. Delete all CacheStorage caches
-        if (typeof window !== 'undefined' && 'caches' in window) {
-            const cacheNames = await caches.keys();
-            await Promise.all(cacheNames.map(name => caches.delete(name)));
-        }
-
-        // 2. Unregister all service workers
-        if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
-            const registrations = await navigator.serviceWorker.getRegistrations();
-            await Promise.all(registrations.map(reg => reg.unregister()));
-        }
-
-        // 3. Clear session storage & local build etags
-        if (typeof window !== 'undefined') {
-            if (window.sessionStorage) window.sessionStorage.clear();
-            localStorage.removeItem('app_build_etag');
-            localStorage.removeItem('app_build_last_modified');
-        }
-
-        // 4. Hard reload page with cache bypass
-        setTimeout(() => {
-            window.location.reload();
-        }, 300);
-    } catch (err) {
-        console.warn('Cache clearing error:', err);
-        window.location.reload();
-    }
-};
 
 const scrollToTop = () => {
     if (typeof window !== 'undefined') {
