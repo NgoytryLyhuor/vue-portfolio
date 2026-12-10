@@ -1,5 +1,5 @@
 <template>
-    <div class="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 transition-colors duration-300 py-4 sm:py-10 pb-28 sm:pb-36 px-3 sm:px-6 lg:px-8">
+    <div class="min-h-screen bg-transparent text-slate-800 dark:text-slate-200 transition-colors duration-300 py-4 sm:py-10 pb-28 sm:pb-36 px-3 sm:px-6 lg:px-8">
         <div class="max-w-7xl mx-auto space-y-6 sm:space-y-10">
 
             <!-- Header Section (Modern Architectural HUD with subtle rounded corners) -->

@@ -1,5 +1,5 @@
 <template>
-    <div class="min-h-screen bg-slate-50 dark:bg-slate-950 transition-colors duration-300">
+    <div class="min-h-screen bg-transparent transition-colors duration-300">
         <!-- Main Content -->
         <main class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10 py-8 sm:py-12 space-y-12 sm:space-y-16">
             <!-- Hero HUD Section (Modern Tech with subtle rounded corners) -->

@@ -1,17 +1,20 @@
 <!-- App.vue - Vue Portfolio Main Component -->
 <template>
   <ErrorBoundary>
-    <div class="min-h-screen bg-gray-50 dark:bg-dark-bg text-gray-900 dark:text-white transition-colors duration-500 ease-in-out flex flex-col">
+    <div class="relative isolate min-h-screen bg-transparent text-gray-900 dark:text-white transition-colors duration-500 ease-in-out flex flex-col">
+      <StarfieldBackground />
       <NavBar v-if="route.meta.showNavBar" />
-      <main class="w-full flex-grow pb-8" :class="{ 'pt-14 sm:pt-16': route.meta.showNavBar }">
+      <main class="relative z-10 w-full flex-grow pb-8" :class="{ 'pt-14 sm:pt-16': route.meta.showNavBar }">
         <router-view v-slot="{ Component, route: currentRoute }">
           <transition name="ios-page" mode="out-in" @before-enter="onPageBeforeEnter">
             <component :is="Component" :key="currentRoute.path" />
           </transition>
         </router-view>
       </main>
-      <InstallAppBanner />
-      <AppFooter />
+      <div class="relative z-10">
+        <InstallAppBanner />
+        <AppFooter />
+      </div>
       <AppUpdateBanner />
     </div>
   </ErrorBoundary>
@@ -24,6 +27,7 @@ import ErrorBoundary from './components/ErrorBoundary.vue';
 import AppFooter from './components/Footer.vue';
 import InstallAppBanner from './components/InstallAppBanner.vue';
 import AppUpdateBanner from './components/AppUpdateBanner.vue';
+import StarfieldBackground from './components/StarfieldBackground.vue';
 import { useMetaTags } from './composables/useMetaTags';
 
 const route = useRoute();
