@@ -66,7 +66,7 @@
                             <router-link to="/" @click="scrollToTop" class="group flex items-center justify-between p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">
                                 <span class="group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors flex items-center gap-2">
                                     <span class="text-slate-400 dark:text-slate-600">/</span>
-                                    <span>{{ isKhmer ? 'ទំព័រដើម (Home)' : 'Home' }}</span>
+                                    <span>{{ isKhmer ? 'ប្លុក' : 'Blog' }}</span>
                                 </span>
                                 <span class="text-slate-300 dark:text-slate-700 group-hover:text-blue-500 transition-colors text-[10px]">→</span>
                             </router-link>

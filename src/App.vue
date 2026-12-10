@@ -1,10 +1,10 @@
 <!-- App.vue - Vue Portfolio Main Component -->
 <template>
   <ErrorBoundary>
-    <div class="relative isolate min-h-screen bg-transparent text-gray-900 dark:text-white transition-colors duration-500 ease-in-out flex flex-col">
+    <div class="portfolio-root relative isolate min-h-screen bg-transparent text-gray-900 dark:text-white transition-colors duration-500 ease-in-out flex flex-col">
       <StarfieldBackground />
       <NavBar v-if="route.meta.showNavBar" />
-      <main class="relative z-10 w-full flex-grow pb-8" :class="{ 'pt-14 sm:pt-16': route.meta.showNavBar }">
+      <main class="relative z-10 w-full flex-grow pb-8">
         <router-view v-slot="{ Component, route: currentRoute }">
           <transition name="ios-page" mode="out-in" @before-enter="onPageBeforeEnter">
             <component :is="Component" :key="currentRoute.path" />
@@ -21,7 +21,7 @@
 </template>
 
 <script setup>
-import '@/assets/laalaa-portfolio.css';
+import '@/assets/editorial-portfolio.css';
 import { useRoute } from 'vue-router';
 import NavBar from './components/NavBar.vue';
 import ErrorBoundary from './components/ErrorBoundary.vue';
