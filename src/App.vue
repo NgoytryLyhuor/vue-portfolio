@@ -21,6 +21,7 @@
 </template>
 
 <script setup>
+import '@/assets/laalaa-portfolio.css';
 import { useRoute } from 'vue-router';
 import NavBar from './components/NavBar.vue';
 import ErrorBoundary from './components/ErrorBoundary.vue';

@@ -1,6 +1,6 @@
 <template>
     <nav
-        class="fixed w-full bg-white/95 dark:bg-slate-900/95 text-slate-800 dark:text-slate-100 py-2.5 sm:py-3 px-3 sm:px-6 lg:px-40 shadow-sm border-b border-slate-200 dark:border-slate-800 backdrop-blur-md z-50 transition-colors duration-300">
+        class="site-nav fixed w-full bg-white/95 dark:bg-slate-900/95 text-slate-800 dark:text-slate-100 py-2.5 sm:py-3 px-3 sm:px-6 lg:px-8 shadow-sm border-b border-slate-200 dark:border-slate-800 backdrop-blur-md z-50 transition-colors duration-300">
         <div class="container mx-auto flex justify-between items-center">
             <!-- Brand / Logo -->
             <div class="flex items-center min-w-0">

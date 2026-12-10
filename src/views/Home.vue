@@ -1,11 +1,11 @@
 <template>
     <div class="min-h-screen bg-transparent transition-colors duration-300">
         <!-- Main Content -->
-        <main class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10 py-8 sm:py-12 space-y-12 sm:space-y-16">
+        <main class="home-page max-w-7xl mx-auto px-4 sm:px-8 lg:px-10 py-8 sm:py-12 space-y-12 sm:space-y-16">
             <!-- Hero HUD Section (Modern Tech with subtle rounded corners) -->
-            <section class="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-10 relative overflow-hidden shadow-sm">
+            <section class="home-hero border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-10 relative overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10">
                 <!-- Top HUD Meta Bar -->
-                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 sm:pb-6 border-b border-slate-200 dark:border-slate-800 text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <div class="home-hero-meta flex flex-wrap items-center justify-between gap-2 pb-4 sm:pb-6 border-b border-slate-200 dark:border-slate-800 text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     <div class="flex items-center gap-2">
                         <span class="w-2 h-2 bg-emerald-500 rounded-full" aria-hidden="true"></span>
                         <span class="font-bold text-slate-700 dark:text-slate-200">
@@ -18,7 +18,7 @@
                 </div>
 
                 <!-- Main Hero Headline -->
-                <div class="py-4 sm:py-8 space-y-3 sm:space-y-4 max-w-4xl">
+                <div class="home-hero-copy py-4 sm:py-8 space-y-3 sm:space-y-4 max-w-4xl">
                     <div class="inline-block px-3 py-1 text-[11px] font-mono uppercase tracking-widest font-bold bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800 rounded-md">
                         {{ isKhmer ? 'អ្នកអភិវឌ្ឍន៍គេហទំព័រ & ប្រព័ន្ធកម្មវិធី FULL-STACK' : 'FULL-STACK WEB & SOFTWARE ENGINEER' }}
                     </div>
@@ -46,6 +46,29 @@
                             {{ isKhmer ? 'រកមើលឧបករណ៍ ↓' : 'Explore tools ↓' }}
                         </a>
                     </div>
+                </div>
+                <aside class="home-hero-visual" aria-label="Portfolio overview">
+                    <div class="home-flow-head"><span class="home-eyebrow">{{ isKhmer ? 'ស្វែងយល់ពីការងាររបស់ខ្ញុំ' : 'A QUICK PORTFOLIO TOUR' }}</span><span class="home-flow-mark" aria-hidden="true">✦</span></div>
+                    <div class="home-flow-node home-flow-node-primary"><span class="home-flow-index">01 / WORK</span><strong>{{ isKhmer ? 'គម្រោងគេហទំព័រ' : 'Web projects' }}</strong><small>{{ isKhmer ? 'គម្រោងអតិថិជន និងផលិតផល' : 'Client work and digital products' }}</small></div>
+                    <div class="home-flow-connector" aria-hidden="true"><span></span><span></span><span></span></div>
+                    <div class="home-flow-node"><span class="home-flow-index">02 / TOOLS</span><strong>{{ isKhmer ? 'ឧបករណ៍សម្រាប់កម្ពុជា' : 'Tools for Cambodia' }}</strong><small>{{ isKhmer ? 'សាកល្បងឧបករណ៍អន្តរកម្ម' : 'Try the interactive utilities' }}</small></div>
+                    <div class="home-flow-connector" aria-hidden="true"><span></span><span></span><span></span></div>
+                    <div class="home-flow-node"><span class="home-flow-index">03 / NOTES</span><strong>{{ isKhmer ? 'កំណត់ចំណាំបច្ចេកទេស' : 'Engineering notes' }}</strong><small>{{ isKhmer ? 'អត្ថបទ និងការសិក្សា' : 'Articles and learning' }}</small></div>
+                    <div class="home-flow-footer"><span><i aria-hidden="true"></i>{{ isKhmer ? 'ភ្នំពេញ, កម្ពុជា' : 'Phnom Penh, Cambodia' }}</span><a href="#portfolio-path">{{ isKhmer ? 'ចាប់ផ្តើមស្វែងយល់ →' : 'Start exploring →' }}</a></div>
+                </aside>
+            </section>
+
+            <section class="home-toolkit" aria-label="Technology stack">
+                <span class="home-eyebrow">{{ isKhmer ? 'បច្ចេកវិទ្យាដែលខ្ញុំប្រើ' : 'TECHNOLOGIES I WORK WITH' }}</span>
+                <div class="home-toolkit-list"><span>Vue.js</span><span>Java</span><span>Spring Boot</span><span>Laravel</span><span>MySQL</span></div>
+            </section>
+
+            <section class="home-feature-intro" aria-labelledby="portfolio-path-title">
+                <div class="home-section-heading"><div><span class="home-eyebrow">{{ isKhmer ? 'អ្វីដែលអ្នកអាចស្វែងរក' : 'LESS SCROLLING / MORE EXPLORING' }}</span><h2 id="portfolio-path-title">{{ isKhmer ? 'ស្វែងរកអ្វីដែលអ្នកចង់មើល។' : 'A portfolio with things to explore.' }}</h2><p>{{ isKhmer ? 'ចាប់ផ្តើមពីគម្រោង ឧបករណ៍ ឬកំណត់ចំណាំបច្ចេកទេស។' : 'Move from shipped projects to practical tools and engineering notes.' }}</p></div></div>
+                <div class="home-feature-grid" id="portfolio-path">
+                    <router-link to="/projects" class="home-feature-card"><span class="home-card-icon" aria-hidden="true">↗</span><span class="home-eyebrow">01 / PROJECTS</span><strong>{{ isKhmer ? 'ស្នាដៃដែលបានជ្រើសរើស' : 'Selected projects' }}</strong><p>{{ isKhmer ? 'មើលគម្រោងផលិតកម្ម និងការងារអតិថិជន។' : 'Browse production builds and client work.' }}</p><span class="home-card-link">{{ isKhmer ? 'មើលគម្រោង' : 'Browse projects' }} ↗</span></router-link>
+                    <a href="#tools" class="home-feature-card"><span class="home-card-icon" aria-hidden="true">⌘</span><span class="home-eyebrow">02 / DIGITAL TOOLS</span><strong>{{ isKhmer ? 'ឧបករណ៍សម្រាប់កម្ពុជា' : 'Cambodia digital tools' }}</strong><p>{{ isKhmer ? 'បើកឧបករណ៍ប្រើប្រាស់ប្រចាំថ្ងៃដោយផ្ទាល់។' : 'Open practical tools for everyday use.' }}</p><span class="home-card-link">{{ isKhmer ? 'មើលឧបករណ៍' : 'Explore tools' }} ↓</span></a>
+                    <a href="#journal" class="home-feature-card"><span class="home-card-icon" aria-hidden="true">◎</span><span class="home-eyebrow">03 / JOURNAL</span><strong>{{ isKhmer ? 'កំណត់ចំណាំបច្ចេកទេស' : 'Engineering journal' }}</strong><p>{{ isKhmer ? 'ស្វែងរកអត្ថបទ និងប្រធានបទបច្ចេកទេស។' : 'Search articles and technical topics.' }}</p><span class="home-card-link">{{ isKhmer ? 'អានអត្ថបទ' : 'Read articles' }} ↓</span></a>
                 </div>
             </section>
 
@@ -264,8 +287,17 @@
                 </div>
             </section>
 
+            <section class="home-steps" aria-labelledby="home-steps-title">
+                <div class="home-steps-copy"><span class="home-eyebrow">{{ isKhmer ? 'ពីគម្រោងទៅឧបករណ៍' : 'FROM PROJECTS TO PRACTICAL TOOLS' }}</span><h2 id="home-steps-title">{{ isKhmer ? 'ចាប់ផ្តើមស្វែងយល់ពីទីនេះ។' : 'Find your way around.' }}</h2><p>{{ isKhmer ? 'បីជំហានងាយៗ ដើម្បីស្វែងយល់ពីការងារ និងផលិតផលឌីជីថល។' : 'Three simple ways to explore the work and the tools.' }}</p><router-link to="/projects" class="home-primary-link">{{ isKhmer ? 'បើកគម្រោង' : 'Open projects' }} ↗</router-link></div>
+                <ol class="home-steps-list">
+                    <li><span>01</span><div><strong>{{ isKhmer ? 'មើលគម្រោង' : 'Start with the work' }}</strong><p>{{ isKhmer ? 'ពិនិត្យគម្រោង និងបច្ចេកវិទ្យាដែលបានប្រើ។' : 'See selected projects and the technologies behind them.' }}</p></div><router-link to="/projects" :aria-label="isKhmer ? 'មើលគម្រោង' : 'Browse projects'">↗</router-link></li>
+                    <li><span>02</span><div><strong>{{ isKhmer ? 'សាកល្បងឧបករណ៍' : 'Try a digital tool' }}</strong><p>{{ isKhmer ? 'បើកឧបករណ៍សេវាកម្ម និងព័ត៌មានសម្រាប់កម្ពុជា។' : 'Open a public-service or everyday information tool.' }}</p></div><a href="#tools" :aria-label="isKhmer ? 'មើលឧបករណ៍' : 'Explore tools'">↗</a></li>
+                    <li><span>03</span><div><strong>{{ isKhmer ? 'អានកំណត់ចំណាំ' : 'Read the journal' }}</strong><p>{{ isKhmer ? 'ស្វែងរកអត្ថបទតាមប្រធានបទ និងស្លាក។' : 'Search articles by topic and tag.' }}</p></div><a href="#journal" :aria-label="isKhmer ? 'អានអត្ថបទ' : 'Read articles'">↗</a></li>
+                </ol>
+            </section>
+
             <!-- Technical Articles & Engineering Journal Section -->
-            <section class="space-y-6">
+            <section id="journal" class="space-y-6">
                 <!-- Section Header -->
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
                     <div>
@@ -418,6 +450,16 @@
                     </div>
                 </div>
             </section>
+            <section class="home-faq" aria-labelledby="home-faq-title">
+                <div class="home-faq-heading"><span class="home-eyebrow">{{ isKhmer ? 'ចំណុចដែលគេសួរញឹកញាប់' : 'A FEW THINGS TO KNOW' }}</span><h2 id="home-faq-title">{{ isKhmer ? 'មុនពេលចូលមើល។' : 'Before you explore.' }}</h2></div>
+                <div class="home-faq-list">
+                    <details><summary>{{ isKhmer ? 'តើខ្ញុំបង្កើតអ្វីខ្លះ?' : 'What kind of work is in this portfolio?' }}<span>+</span></summary><p>{{ isKhmer ? 'គម្រោងគេហទំព័រ ឧបករណ៍ឌីជីថល និងអត្ថបទបច្ចេកទេស។' : 'Web projects, digital utilities for Cambodia, and engineering articles.' }}</p></details>
+                    <details><summary>{{ isKhmer ? 'តើបច្ចេកវិទ្យាអ្វីខ្លះដែលប្រើ?' : 'Which technologies are featured?' }}<span>+</span></summary><p>{{ isKhmer ? 'Vue.js, Java, Spring Boot, Laravel និង MySQL។' : 'Vue.js, Java, Spring Boot, Laravel, and MySQL.' }}</p></details>
+                    <details><summary>{{ isKhmer ? 'តើខ្ញុំអាចទាក់ទងអ្នកតាមរបៀបណា?' : 'How can I get in touch?' }}<span>+</span></summary><p>{{ isKhmer ? 'សូមទាក់ទងតាម LinkedIn ឬស្វែងរកកូដនៅលើ GitHub។' : 'Reach out through LinkedIn or explore the code on GitHub.' }} <a href="https://www.linkedin.com/in/ngoytry-lyhuor-506a46280/" target="_blank" rel="noopener noreferrer">{{ isKhmer ? 'បើក LinkedIn ↗' : 'Open LinkedIn ↗' }}</a></p></details>
+                </div>
+            </section>
+
+            <section class="home-cta"><div><span class="home-eyebrow">{{ isKhmer ? 'ការសន្ទនាបន្ទាប់ចាប់ផ្តើមទីនេះ' : 'YOUR NEXT CONVERSATION STARTS HERE' }}</span><h2>{{ isKhmer ? 'តោះបង្កើតអ្វីដែលមានប្រយោជន៍។' : 'Let’s build something useful.' }}</h2><p>{{ isKhmer ? 'ស្វែងរកគម្រោង បើកឧបករណ៍ ឬទាក់ទងមកខ្ញុំ។' : 'Explore the projects, try a tool, or get in touch.' }}</p></div><div class="home-cta-actions"><router-link to="/projects" class="home-cta-primary">{{ isKhmer ? 'មើលគម្រោង' : 'Explore projects' }} ↗</router-link><a href="https://www.linkedin.com/in/ngoytry-lyhuor-506a46280/" target="_blank" rel="noopener noreferrer" class="home-cta-secondary">{{ isKhmer ? 'ទាក់ទងតាម LinkedIn' : 'Connect on LinkedIn' }} ↗</a></div></section>
         </main>
     </div>
 </template>

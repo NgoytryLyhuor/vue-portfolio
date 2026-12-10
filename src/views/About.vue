@@ -1,5 +1,5 @@
 <template>
-    <div class="min-h-screen bg-transparent text-slate-800 dark:text-slate-200 transition-colors duration-300 py-4 sm:py-10 px-3 sm:px-6 lg:px-8">
+    <div class="portfolio-page min-h-screen bg-transparent text-slate-800 dark:text-slate-200 transition-colors duration-300 py-4 sm:py-10 px-3 sm:px-6 lg:px-8">
         <div class="max-w-5xl mx-auto space-y-6 sm:space-y-8">
 
             <!-- Profile HUD Card (Clean Modern ~10px Rounded) -->

@@ -1,6 +1,6 @@
 <!-- AppFooter Component - High-Performance Responsive Architecture Footer -->
 <template>
-    <footer class="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 mt-auto transition-colors duration-300">
+    <footer class="site-footer bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 mt-auto transition-colors duration-300">
         <!-- Main Footer Directory Grid -->
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
