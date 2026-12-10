@@ -10,8 +10,8 @@
           </transition>
         </router-view>
       </main>
-      <AppFooter />
       <InstallAppBanner />
+      <AppFooter />
       <AppUpdateBanner />
     </div>
   </ErrorBoundary>

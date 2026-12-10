@@ -1,7 +1,7 @@
 <!-- InstallAppBanner.vue - PWA Installation Prompt & iOS Walkthrough Modal -->
 <template>
   <div>
-    <!-- Floating Install Prompt Banner -->
+    <!-- Inline Install Prompt Banner -->
     <transition
       enter-active-class="transition duration-350 ease-[cubic-bezier(0.2,0.9,0.1,1)]"
       enter-from-class="opacity-0 translate-y-6 scale-95 blur-[4px]"
@@ -12,8 +12,8 @@
     >
       <div
         v-if="canInstall && !isInstalled && !isBannerDismissed && !updateAvailable"
-        class="fixed bottom-3 left-3 right-3 sm:left-auto sm:right-6 sm:bottom-6 sm:w-96 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-300 dark:border-slate-700 shadow-2xl p-3.5 sm:p-4 rounded-xl text-slate-800 dark:text-slate-100"
-        role="dialog"
+        class="mx-4 sm:mx-6 lg:mx-auto mb-6 w-auto max-w-7xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 shadow-sm p-3.5 sm:p-4 rounded-xl text-slate-800 dark:text-slate-100"
+        role="region"
         aria-label="Install Application"
       >
         <div class="flex items-start gap-3">

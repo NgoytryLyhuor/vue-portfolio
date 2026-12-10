@@ -36,8 +36,8 @@
                     </p>
                 </div>
 
-                <!-- Search Bar & Filters -->
-                <div class="pt-5 sm:pt-6 border-t border-slate-200 dark:border-slate-800 space-y-4">
+                <!-- Search and category controls help once the catalogue contains multiple projects -->
+                <div v-if="projects.length > 1" class="pt-5 sm:pt-6 border-t border-slate-200 dark:border-slate-800 space-y-4">
                     <div class="relative max-w-xl">
                         <input 
                             v-model="searchQuery" 

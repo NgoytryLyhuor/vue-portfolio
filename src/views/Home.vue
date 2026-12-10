@@ -25,31 +25,84 @@
                     <h1 class="text-2xl sm:text-5xl font-black text-slate-900 dark:text-white tracking-tight uppercase">
                         NGOYTRY LYHUOR
                     </h1>
-                    <p class="text-xs sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
+                    <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
                         {{ isKhmer 
-                            ? 'សូមស្វាគមន៍មកកាន់គេហទំព័រផ្ទាល់ខ្លួន! ខ្ញុំជាអ្នកបង្កើតកម្មវិធីដែលផ្តោតលើភាពជាក់ស្តែង ទំនើប និងប្រសិទ្ធភាពខ្ពស់ ជាមួយបទពិសោធន៍លើ Vue.js 3, JavaScript, PHP, Laravel, Java និង Spring Boot។' 
-                            : 'Welcome to my digital workspace. Building resilient web systems, interactive tools, and data-driven solutions with Vue.js 3, modern JavaScript, Java, Spring Boot, and Laravel.' }}
+                            ? 'ខ្ញុំបង្កើតប្រព័ន្ធគេហទំព័រ និងឧបករណ៍ឌីជីថលដែលមានប្រយោជន៍សម្រាប់ប្រជាជនកម្ពុជា ដោយប្រើ Vue.js, Java, Spring Boot និង Laravel។'
+                            : 'I build useful web products and digital tools for Cambodia with Vue.js, Java, Spring Boot, and Laravel.' }}
                     </p>
 
-                    <!-- Call-to-action Action Buttons -->
+                    <!-- Primary portfolio actions -->
                     <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 pt-3">
                         <router-link to="/projects"
-                            class="px-4 sm:px-5 py-2.5 text-center bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-xs font-mono font-bold uppercase tracking-wider border border-slate-900 dark:border-white hover:bg-blue-600 hover:border-blue-600 dark:hover:bg-blue-500 dark:hover:text-white dark:hover:border-blue-500 rounded-lg transition-all">
-                            {{ isKhmer ? 'ពិនិត្យមើលគម្រោង →' : 'Explore Projects →' }}
+                            class="px-4 sm:px-5 py-3 text-center bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-sm font-mono font-bold uppercase tracking-wider border border-slate-900 dark:border-white hover:bg-blue-600 hover:border-blue-600 dark:hover:bg-blue-500 dark:hover:text-white dark:hover:border-blue-500 rounded-lg transition-all">
+                            {{ isKhmer ? 'មើលស្នាដៃដែលបានជ្រើសរើស →' : 'View selected work →' }}
                         </router-link>
-                        <router-link to="/about"
-                            class="px-4 sm:px-5 py-2.5 text-center bg-transparent text-slate-800 dark:text-slate-200 text-xs font-mono font-bold uppercase tracking-wider border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-all">
-                            {{ isKhmer ? 'ប្រវត្តិរូប & បទពិសោធន៍' : 'About & Experience' }}
-                        </router-link>
-                        <router-link to="/vehicle-tax"
-                            class="px-4 sm:px-5 py-2.5 text-center bg-blue-50 dark:bg-blue-950/30 text-blue-700 dark:text-blue-300 text-xs font-mono font-bold uppercase tracking-wider border border-blue-300 dark:border-blue-800 hover:bg-blue-100 dark:hover:bg-blue-900/40 rounded-lg transition-all">
-                            {{ isKhmer ? '🧮 គណនាពន្ធយានយន្ត & ឆៀក' : '🧮 Cambodia Vehicle Tax' }}
+                        <a href="https://www.linkedin.com/in/ngoytry-lyhuor-506a46280/" target="_blank" rel="noopener noreferrer"
+                            class="px-4 sm:px-5 py-3 text-center bg-transparent text-slate-800 dark:text-slate-200 text-sm font-mono font-bold uppercase tracking-wider border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-all">
+                            {{ isKhmer ? 'ទាក់ទងខ្ញុំ' : 'Contact me' }}
+                        </a>
+                        <a href="#tools"
+                            class="px-4 sm:px-5 py-3 text-center bg-blue-50 dark:bg-blue-950/30 text-blue-700 dark:text-blue-300 text-sm font-mono font-bold uppercase tracking-wider border border-blue-300 dark:border-blue-800 hover:bg-blue-100 dark:hover:bg-blue-900/40 rounded-lg transition-all">
+                            {{ isKhmer ? 'រកមើលឧបករណ៍ ↓' : 'Explore tools ↓' }}
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="space-y-5 sm:space-y-6" aria-labelledby="selected-work-title">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+                    <div>
+                        <div class="text-[10px] font-mono font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">
+                            {{ isKhmer ? 'គម្រោងអតិថិជន' : 'CLIENT CASE STUDY' }}
+                        </div>
+                        <h2 id="selected-work-title" class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight mt-1">
+                            {{ isKhmer ? 'ស្នាដៃដែលបានជ្រើសរើស' : 'Selected work' }}
+                        </h2>
+                    </div>
+                    <router-link to="/projects" class="text-sm font-bold text-blue-600 dark:text-blue-400 hover:underline">
+                        {{ isKhmer ? 'មើលគម្រោងទាំងអស់ →' : 'View all projects →' }}
+                    </router-link>
+                </div>
+
+                <article class="grid grid-cols-1 lg:grid-cols-12 overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+                    <router-link to="/projects" class="block lg:col-span-7 bg-slate-100 dark:bg-slate-800 overflow-hidden" :aria-label="isKhmer ? 'មើលករណីសិក្សា CONSA Tech Cambodia' : 'View the CONSA Tech Cambodia case study'">
+                        <img src="@/assets/consatech-home.jpg" alt="CONSA Tech Cambodia website homepage" class="w-full h-56 sm:h-72 lg:h-full min-h-[280px] object-cover object-top" loading="lazy" width="1200" height="800" />
+                    </router-link>
+                    <div class="lg:col-span-5 p-5 sm:p-7 flex flex-col justify-center gap-4">
+                        <div class="flex flex-wrap gap-2 text-[10px] font-mono font-bold uppercase tracking-wider">
+                            <span class="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">{{ isKhmer ? 'ដាក់ឱ្យប្រើប្រាស់' : 'Live production' }}</span>
+                            <span class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Vue.js · Laravel</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">CONSA Tech Cambodia</h3>
+                            <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                                {{ isKhmer ? 'គេហទំព័រផលិតផលសម្រាប់មជ្ឈមណ្ឌលបច្ចេកទេសម្ហូបអាហារ និងគ្រឿងសម្អាង។ បង្កើតដោយ Vue.js 3 និង Laravel ជាមួយប្រព័ន្ធគ្រប់គ្រង។' : 'A production website for a food and cosmetics technical innovation center, built with Vue.js 3 and Laravel.' }}
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs text-slate-600 dark:text-slate-300">Vue.js 3</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs text-slate-600 dark:text-slate-300">Laravel</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs text-slate-600 dark:text-slate-300">MySQL</span>
+                        </div>
+                        <router-link to="/projects" class="inline-flex items-center gap-2 self-start px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold transition-colors">
+                            {{ isKhmer ? 'មើលព័ត៌មានគម្រោង →' : 'View project details →' }}
                         </router-link>
                     </div>
+                </article>
+            </section>
+
+            <section id="tools" class="space-y-5 sm:space-y-6" aria-labelledby="tools-title">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+                    <div>
+                        <div class="text-[10px] font-mono font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">{{ isKhmer ? 'ឧបករណ៍ឌីជីថល' : 'DIGITAL TOOLS' }}</div>
+                        <h2 id="tools-title" class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight mt-1">{{ isKhmer ? 'ឧបករណ៍សម្រាប់ជីវិតប្រចាំថ្ងៃ' : 'Tools for everyday life' }}</h2>
+                        <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">{{ isKhmer ? 'ឧបករណ៍សម្រាប់សេវាសាធារណៈ ហិរញ្ញវត្ថុ និងបរិស្ថាននៅកម្ពុជា។' : 'Practical tools for public services, finance, and everyday life in Cambodia.' }}</p>
+                    </div>
+                    <span class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">{{ isKhmer ? 'ឧបករណ៍ ១៥' : '15 tools' }}</span>
                 </div>
 
                 <!-- Flagship Tools Fast Access Grid -->
-                <div class="pt-6 border-t border-slate-200 dark:border-slate-800">
+                <div class="pt-2">
                     <div class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-3">
                         {{ isKhmer ? 'ឧបករណ៍ និងមុខងារពិសេសៗប្រចាំគេហទំព័រ' : 'Featured Interactive Tools' }}
                     </div>
