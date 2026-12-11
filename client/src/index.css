@@ -1,0 +1,369 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Brand values arrive as --c-* / --f-* from shared/brand.config.ts (injected in index.html). */
+@theme inline {
+  --color-glacier: var(--c-glacier);
+  --color-slate: var(--c-slate);
+  --color-alpenglow: var(--c-alpenglow);
+  --color-pine: var(--c-pine);
+  --color-snow: var(--c-snow);
+  --color-night: var(--c-night);
+  --font-sans: var(--f-ui);
+  --font-serif: var(--f-display);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+:root {
+  --radius: 14px;
+  --background: var(--c-glacier);
+  --foreground: var(--c-slate);
+  --card: var(--c-snow);
+  --card-foreground: var(--c-slate);
+  --popover: var(--c-snow);
+  --popover-foreground: var(--c-slate);
+  --primary: var(--c-slate);
+  --primary-foreground: var(--c-snow);
+  --secondary: color-mix(in oklab, var(--c-glacier) 70%, white);
+  --secondary-foreground: var(--c-slate);
+  --muted: color-mix(in oklab, var(--c-glacier) 60%, white);
+  --muted-foreground: color-mix(in oklab, var(--c-slate) 78%, var(--c-glacier));
+  --accent: color-mix(in oklab, var(--c-glacier) 80%, var(--c-slate));
+  --accent-foreground: var(--c-slate);
+  --destructive: #a5483a;
+  --destructive-foreground: var(--c-snow);
+  --border: color-mix(in oklab, var(--c-slate) 16%, transparent);
+  --input: color-mix(in oklab, var(--c-slate) 24%, transparent);
+  --ring: var(--c-alpenglow);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/60;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--f-ui);
+    font-size: 18px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  @media (max-width: 767px) {
+    body {
+      font-size: 16px;
+    }
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--c-alpenglow);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .display {
+    font-family: var(--f-display);
+    font-weight: 500;
+    letter-spacing: -0.012em;
+    line-height: 1.02;
+  }
+  .nums {
+    font-variant-numeric: tabular-nums lining-nums;
+    letter-spacing: -0.02em;
+  }
+
+  /* frosted glacier glass floating over the range */
+  .glass {
+    background: color-mix(in oklab, var(--c-glacier) 80%, transparent);
+    -webkit-backdrop-filter: blur(22px) saturate(1.15);
+    backdrop-filter: blur(22px) saturate(1.15);
+    border: 1px solid color-mix(in oklab, white 55%, transparent);
+    box-shadow:
+      0 1px 0 color-mix(in oklab, white 60%, transparent) inset,
+      0 24px 60px -20px rgb(10 16 22 / 0.45);
+    color: var(--c-slate);
+  }
+  .glass-dark {
+    background: color-mix(in oklab, var(--c-night) 50%, transparent);
+    -webkit-backdrop-filter: blur(18px) saturate(1.1);
+    backdrop-filter: blur(18px) saturate(1.1);
+    border: 1px solid color-mix(in oklab, white 16%, transparent);
+    color: var(--c-snow);
+  }
+  .on-scene {
+    color: var(--c-snow);
+    text-shadow:
+      0 1px 18px rgb(10 16 22 / 0.55),
+      0 0 2px rgb(10 16 22 / 0.35);
+  }
+
+  /* pill buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 56px;
+    padding: 0 28px;
+    border-radius: 999px;
+    font-family: var(--f-ui);
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 1;
+    white-space: nowrap;
+    transition:
+      transform 0.2s ease,
+      background-color 0.2s ease,
+      box-shadow 0.2s ease,
+      opacity 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .btn-glow {
+    background: var(--c-alpenglow);
+    color: var(--c-night);
+    box-shadow: 0 10px 30px -12px color-mix(in oklab, var(--c-alpenglow) 80%, transparent);
+  }
+  .btn-glow:hover {
+    background: color-mix(in oklab, var(--c-alpenglow) 88%, white);
+  }
+  .btn-ink {
+    background: var(--c-slate);
+    color: var(--c-snow);
+  }
+  .btn-ink:hover {
+    background: color-mix(in oklab, var(--c-slate) 88%, black);
+  }
+  .btn-glass {
+    background: color-mix(in oklab, var(--c-snow) 14%, transparent);
+    color: var(--c-snow);
+    border: 1px solid color-mix(in oklab, white 38%, transparent);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+  .btn-glass:hover {
+    background: color-mix(in oklab, var(--c-snow) 24%, transparent);
+  }
+  .btn-line {
+    background: transparent;
+    color: var(--c-slate);
+    border: 1px solid color-mix(in oklab, var(--c-slate) 30%, transparent);
+  }
+  .btn-line:hover {
+    background: color-mix(in oklab, var(--c-slate) 6%, transparent);
+  }
+  .btn-round {
+    width: 56px;
+    padding: 0;
+  }
+
+  /* form fields */
+  .field {
+    display: block;
+    width: 100%;
+    min-height: 56px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: color-mix(in oklab, white 72%, transparent);
+    border: 1px solid color-mix(in oklab, var(--c-slate) 20%, transparent);
+    color: var(--c-slate);
+    font: inherit;
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease;
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--c-slate);
+    background: white;
+  }
+  .field[aria-invalid="true"] {
+    border-color: #a5483a;
+  }
+  .label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    color: color-mix(in oklab, var(--c-slate) 85%, transparent);
+  }
+  @media (min-width: 768px) {
+    .label {
+      font-size: 18px;
+    }
+  }
+
+  /* segmented chips for size / material / frame */
+  .chip {
+    min-height: 56px;
+    padding: 0 16px;
+    border-radius: 14px;
+    border: 1px solid color-mix(in oklab, var(--c-slate) 20%, transparent);
+    background: color-mix(in oklab, white 55%, transparent);
+    color: var(--c-slate);
+    font-size: 17px;
+    font-weight: 500;
+    transition:
+      background-color 0.18s ease,
+      border-color 0.18s ease,
+      color 0.18s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .chip:hover {
+    border-color: color-mix(in oklab, var(--c-slate) 45%, transparent);
+  }
+  .chip[aria-pressed="true"],
+  .chip[aria-checked="true"] {
+    background: var(--c-slate);
+    border-color: var(--c-slate);
+    color: var(--c-snow);
+  }
+
+  /* faint contour linework for the calm pages, kept in the margins */
+  .contour-margin {
+    background-image: url("/scene/contours.svg");
+    background-repeat: no-repeat;
+    background-size: 1200px auto;
+    background-position: right -420px top -260px;
+  }
+}
+
+/* the scene layers on the home page */
+.scene-poster,
+.scene-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100lvh;
+}
+.scene-poster {
+  background-color: var(--c-night);
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+}
+.scene-canvas {
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+  display: block;
+}
+.gl-ready .scene-canvas {
+  opacity: 1;
+}
+/* while a print is open, its panel speaks; the chapter copy steps aside */
+main[data-sheet="open"] .chapter-copy {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+/* frosted band behind the top bar once the page scrolls; tinted like the ground it sits on */
+.site-head > * {
+  position: relative;
+}
+.site-head > .head-bar {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  -webkit-backdrop-filter: blur(18px) saturate(1.1);
+  backdrop-filter: blur(18px) saturate(1.1);
+  -webkit-mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 14px), transparent);
+  mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 14px), transparent);
+}
+.site-head[data-tone="light"] > .head-bar {
+  background: color-mix(in oklab, var(--c-night) 88%, transparent);
+}
+.site-head[data-tone="ink"] > .head-bar {
+  background: color-mix(in oklab, var(--c-glacier) 92%, transparent);
+}
+.site-head[data-scrolled] > .head-bar {
+  opacity: 1;
+}
+.scene-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgb(14 20 27 / 0.62) 0%, rgb(14 20 27 / 0.3) 30%, rgb(14 20 27 / 0) 50%),
+    linear-gradient(180deg, rgb(14 20 27 / 0.42) 0%, rgb(14 20 27 / 0) 16%);
+}
+@media (max-width: 767px) {
+  .scene-veil {
+    background:
+      linear-gradient(0deg, rgb(14 20 27 / 0.84) 0%, rgb(14 20 27 / 0.55) 36%, rgb(14 20 27 / 0) 58%),
+      linear-gradient(180deg, rgb(14 20 27 / 0.45) 0%, rgb(14 20 27 / 0) 14%);
+  }
+}
+
+/* stamp after the hold */
+@keyframes stamp-in {
+  0% {
+    transform: scale(1.6) rotate(-14deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(0.94) rotate(-8deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(-8deg);
+    opacity: 1;
+  }
+}
+.stamp {
+  animation: stamp-in 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
